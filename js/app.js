@@ -852,6 +852,24 @@
       }
     });
 
+    // Mobile Quick Actions (mirrors sidebar features on mobile)
+    $('mobile-special-btn').addEventListener('click', openFeaturedDialog);
+    $('mobile-recent-btn').addEventListener('click', () => setView('recent'));
+    $('mobile-intro-btn').addEventListener('click', () => {
+      $('intro-gate').classList.remove('is-hidden');
+    });
+    $('mobile-playlist-btn').addEventListener('click', () => {
+      const name = prompt('New playlist name:');
+      if (name && name.trim()) {
+        const pl = { id: `pl-${Date.now()}`, name: name.trim(), songIds: [] };
+        state.playlists.push(pl);
+        saveState();
+        renderPlaylists();
+        setView(`playlist:${pl.id}`);
+        showToast(`Created playlist "${pl.name}"`);
+      }
+    });
+
     // Search
     $('search-input').addEventListener('input', (e) => {
       searchQuery = e.target.value;

@@ -1265,9 +1265,11 @@ input[type="range"]:focus-visible {
   max-width: 110px;
 }
 
-/* ---------- Mobile Mini-Player & Bottom Nav ---------- */
+/* ---------- Mobile Mini-Player, Bottom Nav & Theme Bar ---------- */
 .mobile-mini-player,
-.mobile-bottom-nav {
+.mobile-bottom-nav,
+.mobile-theme-bar,
+.mobile-quick-actions {
   display: none;
 }
 
@@ -1551,6 +1553,37 @@ kbd {
 
   .hero-art-card {
     display: none;
+  }
+
+  .mobile-theme-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 0.15rem 0;
+    scrollbar-width: none;
+  }
+
+  .mobile-theme-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-bar-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .mobile-theme-bar .theme-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .mobile-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
 
   .mobile-mini-player {
