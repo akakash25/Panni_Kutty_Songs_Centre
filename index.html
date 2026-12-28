@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blossom">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Panni Kutty's Song Centre</title>
+  <meta name="theme-color" content="#ff2e7e" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Persistent Welcome / Gift Splash -->
+  <section id="intro-gate" class="intro-gate" aria-label="Birthday Gift Welcome">
+    <div class="intro-bokeh" aria-hidden="true">
+      <span class="bokeh b1"></span>
+      <span class="bokeh b2"></span>
+      <span class="bokeh b3"></span>
+      <span class="bokeh b4"></span>
+      <span class="bokeh b5"></span>
+    </div>
+    <div class="intro-card">
+      <div class="intro-logo-wrap">
+        <img src="assets/logo.png" alt="Panni Kutty's Song Centre Logo" class="intro-logo" />
+      </div>
+      <div class="intro-badge">🎂 Happy Birthday, Panni Kutty 💙</div>
+      <h1 class="intro-title">Panni Kutty's Song Centre</h1>
+      <p class="intro-tagline">Welcome. This is Panni Kutty's favorite song center.</p>
+      <button type="button" id="enter-studio-btn" class="intro-cta">
+        <span>🎁 Open Your Gift &amp; Enter Studio</span>
+      </button>
+      <p class="intro-credit">Created with love by AK AKASH ❤️</p>
+    </div>
+  </section>
+
+  <!-- Birthday Confetti Canvas Overlay -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main 3-Column Studio Shell -->
+  <div id="app-shell" class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Studio Navigation">
+      <div class="brand-header">
+        <img src="assets/logo.png" alt="Panni Kutty's Song Centre" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-name">Panni Kutty's</div>
+          <div class="brand-sub">Song Centre</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Library Views">
+        <button type="button" class="nav-btn active" data-view="all">
+          <span aria-hidden="true">🎵</span> All Songs <span class="badge-count" id="count-all">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="featured">
+          <span aria-hidden="true">💖</span> AK AKASH Special <span class="badge-count" id="count-featured">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="liked">
+          <span aria-hidden="true">❤️</span> Liked Songs <span class="badge-count" id="count-liked">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="recent">
+          <span aria-hidden="true">🕒</span> Recently Played <span class="badge-count" id="count-recent">0</span>
+        </button>
+      </nav>
+
+      <div class="side-section">
+        <div class="side-section-header">
+          <span>Playlists</span>
+          <button type="button" id="create-playlist-btn" class="icon-mini-btn" aria-label="Create Playlist" title="New Playlist">+</button>
+        </div>
+        <div id="playlist-list" class="playlist-list"></div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-section-header">
+          <span>Studio Theme</span>
+        </div>
+        <div id="theme-switcher" class="theme-grid" role="group" aria-label="Color Themes">
+          <button type="button" class="theme-pill active" data-theme-choice="blossom" title="Blossom">🌸 Blossom</button>
+          <button type="button" class="theme-pill" data-theme-choice="azure" title="Azure">💎 Azure</button>
+          <button type="button" class="theme-pill" data-theme-choice="lavender" title="Lavender">💜 Lavender</button>
+          <button type="button" class="theme-pill" data-theme-choice="sunset" title="Sunset">🌅 Sunset</button>
+          <button type="button" class="theme-pill" data-theme-choice="mint" title="Mint">🌿 Mint</button>
+          <button type="button" class="theme-pill" data-theme-choice="velvet" title="Velvet">🌙 Velvet</button>
+        </div>
+      </div>
+
+      <div class="side-footer">
+        <button type="button" id="open-featured-popup-btn" class="side-action-btn">
+          <span>✨ AK AKASH Special</span>
+        </button>
+        <button type="button" id="replay-intro-btn" class="side-action-btn">
+          <span>🎁 Replay Intro</span>
+        </button>
+        <button type="button" id="open-shortcuts-btn" class="side-action-btn">
+          <span>⌨️ Shortcuts (?)</span>
+        </button>
+        <p class="side-credit">Created with love by AK AKASH ❤️</p>
+      </div>
+    </aside>
+
+    <!-- Center Library -->
+    <main class="main-library" id="main-library">
+      <header class="top-bar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search songs, movies, or singers..."
+            aria-label="Search songs, movies, or singers"
+          />
+          <button type="button" id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear search">×</button>
+        </div>
+        <div class="top-bar-actions">
+          <button type="button" id="toggle-studio-btn" class="studio-toggle-btn" aria-label="Toggle Studio Panel">
+            🎛️ Studio
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero Banner -->
+      <section class="hero-banner" aria-label="Welcome Banner">
+        <div class="hero-content">
+          <div class="hero-badge">🎂 Happy Birthday, Panni Kutty 💙</div>
+          <h2 id="hero-greeting" class="hero-greeting">Good Evening, Panni Kutty</h2>
+          <p class="hero-tagline">Welcome. This is Panni Kutty's favorite song center.</p>
+          <div class="hero-actions">
+            <button type="button" id="hero-play-all-btn" class="btn-primary">▶ Play All</button>
+            <button type="button" id="hero-surprise-btn" class="btn-special" title="Plays only AK AKASH Special Songs">
+              ✨ Surprise Me
+            </button>
+          </div>
+        </div>
+        <div class="hero-art-card">
+          <img src="assets/logo.png" alt="Studio Emblem" class="hero-logo" />
+        </div>
+      </section>
+
+      <!-- Category / Singer Filter Chips -->
+      <div id="filter-chips" class="filter-chips" role="tablist" aria-label="Filter songs"></div>
+
+      <!-- View Heading -->
+      <div class="library-header">
+        <h3 id="library-view-title" class="library-title">All Songs</h3>
+        <span id="library-count-label" class="library-count">0 tracks</span>
+      </div>
+
+      <!-- Track Grid -->
+      <section id="track-grid" class="track-grid" aria-label="Songs List"></section>
+    </main>
+
+    <!-- Right Studio Panel -->
+    <aside id="studio-panel" class="studio-panel" aria-label="Studio Controls">
+      <div class="studio-panel-header">
+        <div class="studio-tabs" role="tablist" aria-label="Studio Tools">
+          <button type="button" class="studio-tab active" data-studio-tab="lyrics">Lyrics</button>
+          <button type="button" class="studio-tab" data-studio-tab="visualizer">Visuals &amp; EQ</button>
+          <button type="button" class="studio-tab" data-studio-tab="ambient">Ambient</button>
+          <button type="button" class="studio-tab" data-studio-tab="queue">Queue</button>
+          <button type="button" class="studio-tab" data-studio-tab="tools">Tools</button>
+        </div>
+        <button type="button" id="close-studio-btn" class="close-studio-btn" aria-label="Close Studio Panel">×</button>
+      </div>
+
+      <!-- Tab: Lyrics -->
+      <div class="studio-pane active" id="pane-lyrics">
+        <div class="pane-toolbar">
+          <button type="button" id="tanglish-toggle-btn" class="chip-btn active" aria-pressed="true">
+            Tanglish: ON
+          </button>
+          <button type="button" id="fetch-lyrics-btn" class="chip-btn">🔄 Sync LRCLIB</button>
+          <button type="button" id="edit-lrc-btn" class="chip-btn">✏️ Custom .lrc</button>
+        </div>
+        <div id="lyrics-status" class="lyrics-status">Select a song to load synced lyrics.</div>
+        <div id="lyrics-container" class="lyrics-container" aria-live="polite"></div>
+
+        <div id="lrc-editor-box" class="lrc-editor-box hidden">
+          <textarea id="lrc-textarea" rows="5" placeholder="[00:12.00] Paste or edit .lrc lines here..."></textarea>
+          <div class="lrc-editor-actions">
+            <label class="chip-btn file-label">
+              📂 Import .lrc
+              <input type="file" id="lrc-file-input" accept=".lrc,.txt" hidden />
+            </label>
+            <button type="button" id="save-lrc-btn" class="btn-primary btn-sm">Save Lyrics</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Visualizer & EQ -->
+      <div class="studio-pane" id="pane-visualizer">
+        <div class="viz-header">
+          <span class="section-label">Visualizer Mode</span>
+          <div class="viz-mode-group">
+            <button type="button" class="viz-mode-btn active" data-viz="bars">Bars</button>
+            <button type="button" class="viz-mode-btn" data-viz="wave">Wave</button>
+            <button type="button" class="viz-mode-btn" data-viz="orb">Orb</button>
+          </div>
+        </div>
+        <canvas id="visualizer-canvas" class="visualizer-canvas" width="320" height="140"></canvas>
+
+        <div class="eq-section">
+          <div class="eq-header">
+            <span class="section-label">5-Band Equalizer</span>
+            <select id="eq-preset-select" class="compact-select" aria-label="EQ Preset">
+              <option value="flat">Flat</option>
+              <option value="bass">Bass Boost</option>
+              <option value="vocal">Vocal</option>
+              <option value="pop">Pop</option>
+              <option value="acoustic">Acoustic</option>
+              <option value="night">Night</option>
+            </select>
+          </div>
+          <div id="eq-sliders" class="eq-sliders"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Ambient Mixer -->
+      <div class="studio-pane" id="pane-ambient">
+        <p class="muted-note">Layer gentle procedural soundscapes behind your music.</p>
+        <div id="ambient-mixer" class="ambient-mixer"></div>
+      </div>
+
+      <!-- Tab: Queue -->
+      <div class="studio-pane" id="pane-queue">
+        <div class="pane-toolbar">
+          <span class="section-label">Up Next</span>
+          <button type="button" id="clear-queue-btn" class="chip-btn">Clear Queue</button>
+        </div>
+        <div id="queue-list" class="queue-list"></div>
+      </div>
+
+      <!-- Tab: Tools (Timers, Speed, A-B Loop, Stats, Self-Check) -->
+      <div class="studio-pane" id="pane-tools">
+        <div class="tool-card">
+          <h4>⏱️ Playback Speed &amp; A–B Loop</h4>
+          <div class="tool-row">
+            <label for="speed-select">Speed:</label>
+            <select id="speed-select" class="compact-select">
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+            </select>
+          </div>
+          <div class="tool-row">
+            <button type="button" id="ab-set-a-btn" class="chip-btn">Set A</button>
+            <button type="button" id="ab-set-b-btn" class="chip-btn">Set B</button>
+            <button type="button" id="ab-clear-btn" class="chip-btn">Clear A–B</button>
+            <span id="ab-status" class="muted-note">Off</span>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <h4>🌙 Sleep &amp; Pomodoro Timers</h4>
+          <div class="tool-row">
+            <select id="sleep-timer-select" class="compact-select" aria-label="Sleep Timer">
+              <option value="0">Sleep Timer: Off</option>
+              <option value="15">15 min</option>
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60">60 min</option>
+            </select>
+            <span id="sleep-timer-display" class="timer-pill">--:--</span>
+          </div>
+          <div class="tool-row">
+            <button type="button" id="pomodoro-toggle-btn" class="chip-btn">🍅 Start 25m Focus</button>
+            <span id="pomodoro-display" class="timer-pill">25:00</span>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <h4>📊 Listening Stats &amp; Backup</h4>
+          <div id="stats-summary" class="stats-summary"></div>
+          <div class="tool-row">
+            <button type="button" id="export-backup-btn" class="chip-btn">⬇️ Export JSON</button>
+            <label class="chip-btn file-label">
+              ⬆️ Import JSON
+              <input type="file" id="import-backup-input" accept=".json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <h4>🩺 Playback Self-Check</h4>
+          <button type="button" id="self-check-btn" class="btn-primary btn-sm">Run Self-Check</button>
+          <div id="self-check-result" class="self-check-result"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Desktop Bottom Player Bar -->
+  <footer id="desktop-player" class="desktop-player" aria-label="Audio Player">
+    <div class="player-now">
+      <div id="player-art" class="player-art">🎵</div>
+      <div class="player-meta">
+        <div id="player-title" class="player-title">Select a song</div>
+        <div id="player-artist" class="player-artist">Panni Kutty's Song Centre</div>
+      </div>
+      <button type="button" id="player-like-btn" class="icon-btn" aria-label="Like current song">🤍</button>
+    </div>
+
+    <div class="player-center">
+      <div class="player-controls">
+        <button type="button" id="shuffle-btn" class="icon-btn" aria-label="Shuffle">🔀</button>
+        <button type="button" id="prev-btn" class="icon-btn" aria-label="Previous">⏮️</button>
+        <button type="button" id="play-pause-btn" class="play-main-btn" aria-label="Play or Pause">▶</button>
+        <button type="button" id="next-btn" class="icon-btn" aria-label="Next">⏭️</button>
+        <button type="button" id="repeat-btn" class="icon-btn" aria-label="Repeat">🔁</button>
+      </div>
+      <div class="seek-row">
+        <span id="time-current" class="time-label">0:00</span>
+        <input type="range" id="seek-slider" class="range-slider" min="0" max="100" value="0" step="0.1" aria-label="Seek track" />
+        <span id="time-duration" class="time-label">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <button type="button" id="zen-open-btn" class="icon-btn" aria-label="Full-Screen Now Playing" title="Zen Mode">⛶</button>
+      <span aria-hidden="true">🔊</span>
+      <input type="range" id="volume-slider" class="range-slider volume-slider" min="0" max="1" value="0.9" step="0.01" aria-label="Volume" />
+    </div>
+  </footer>
+
+  <!-- Mobile Spotify-Style Mini-Player + Bottom Nav -->
+  <div id="mobile-mini-player" class="mobile-mini-player" role="button" tabindex="0" aria-label="Open Now Playing">
+    <div id="mini-progress-bar" class="mini-progress-bar"></div>
+    <div class="mini-content">
+      <div id="mini-art" class="mini-art">🎵</div>
+      <div class="mini-meta">
+        <div id="mini-title" class="mini-title">Select a song</div>
+        <div id="mini-artist" class="mini-artist">Panni Kutty's Song Centre</div>
+      </div>
+      <button type="button" id="mini-like-btn" class="icon-btn" aria-label="Like song">🤍</button>
+      <button type="button" id="mini-play-btn" class="mini-play-btn" aria-label="Play or Pause">▶</button>
+    </div>
+  </div>
+
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mnav-btn active" data-mobile-tab="home">
+      <span aria-hidden="true">🏠</span>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mobile-tab="search">
+      <span aria-hidden="true">🔍</span>
+      <span>Search</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mobile-tab="liked">
+      <span aria-hidden="true">❤️</span>
+      <span>Liked</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mobile-tab="studio">
+      <span aria-hidden="true">🎛️</span>
+      <span>Studio</span>
+    </button>
+  </nav>
+
+  <!-- Native Dialog: Featured AK AKASH Special Songs Popup (pops up right after intro click) -->
+  <dialog id="featured-dialog" class="studio-dialog featured-dialog" closedby="any" aria-labelledby="featured-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <div class="dialog-kicker">💖 Birthday Dedication • Sung by AK AKASH</div>
+        <h2 id="featured-dialog-title">AK AKASH Special Songs</h2>
+      </div>
+      <button type="button" id="close-featured-dialog-btn" class="dialog-close-btn" aria-label="Close">×</button>
+    </div>
+    <p class="dialog-sub">Special songs sung with love for Panni Kutty. Tap any track to play immediately!</p>
+    <div id="featured-dialog-list" class="featured-dialog-list"></div>
+    <div class="dialog-footer">
+      <button type="button" id="featured-surprise-btn" class="btn-special">✨ Surprise Me (Special Only)</button>
+      <button type="button" id="featured-continue-btn" class="btn-primary">Enter Library</button>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Full-Screen Now Playing / Zen Mode -->
+  <dialog id="zen-dialog" class="studio-dialog zen-dialog" closedby="any" aria-labelledby="zen-dialog-title">
+    <div class="zen-shell">
+      <div class="zen-top">
+        <span class="zen-kicker">Now Playing • Panni Kutty's Song Centre</span>
+        <button type="button" id="zen-close-btn" class="dialog-close-btn" aria-label="Close Now Playing">×</button>
+      </div>
+      <div class="zen-body">
+        <div class="zen-art-wrap">
+          <div id="zen-art" class="zen-art">🎵</div>
+        </div>
+        <div class="zen-info">
+          <h2 id="zen-dialog-title" class="zen-title">Select a song</h2>
+          <p id="zen-artist" class="zen-artist">AK AKASH</p>
+        </div>
+        <div class="zen-seek-wrap">
+          <input type="range" id="zen-seek-slider" class="range-slider" min="0" max="100" value="0" step="0.1" aria-label="Seek in Zen Mode" />
+          <div class="zen-time-row">
+            <span id="zen-time-current">0:00</span>
+            <span id="zen-time-duration">0:00</span>
+          </div>
+        </div>
+        <div class="zen-controls">
+          <button type="button" id="zen-shuffle-btn" class="icon-btn" aria-label="Shuffle">🔀</button>
+          <button type="button" id="zen-prev-btn" class="icon-btn" aria-label="Previous">⏮️</button>
+          <button type="button" id="zen-play-btn" class="play-main-btn zen-play-btn" aria-label="Play or Pause">▶</button>
+          <button type="button" id="zen-next-btn" class="icon-btn" aria-label="Next">⏭️</button>
+          <button type="button" id="zen-repeat-btn" class="icon-btn" aria-label="Repeat">🔁</button>
+        </div>
+        <div id="zen-lyrics-box" class="zen-lyrics-box"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Keyboard Shortcuts -->
+  <dialog id="shortcuts-dialog" class="studio-dialog" closedby="any" aria-labelledby="shortcuts-dialog-title">
+    <div class="dialog-header">
+      <h2 id="shortcuts-dialog-title">Keyboard Shortcuts</h2>
+      <button type="button" id="close-shortcuts-btn" class="dialog-close-btn" aria-label="Close">×</button>
+    </div>
+    <ul class="shortcuts-list">
+      <li><kbd>Space</kbd> Play / Pause</li>
+      <li><kbd>N</kbd> / <kbd>→</kbd> Next Track</li>
+      <li><kbd>P</kbd> / <kbd>←</kbd> Previous Track</li>
+      <li><kbd>L</kbd> Like / Unlike Current Track</li>
+      <li><kbd>S</kbd> Toggle Shuffle</li>
+      <li><kbd>R</kbd> Cycle Repeat</li>
+      <li><kbd>Z</kbd> Open Zen Mode</li>
+      <li><kbd>?</kbd> Show Shortcuts</li>
+    </ul>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Primary Audio Element -->
+  <audio id="audio-engine" preload="auto"></audio>
+
+  <script src="js/songs.js"></script>
+  <script src="js/tanglish.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
