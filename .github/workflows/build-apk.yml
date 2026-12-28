@@ -155,7 +155,9 @@ jobs:
           package com.akakash.pannikuttysongcentre;
 
           import android.annotation.SuppressLint;
+          import android.graphics.Color;
           import android.os.Bundle;
+          import android.view.View;
           import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
@@ -170,14 +172,24 @@ jobs:
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
                   webView = new WebView(this);
+                  webView.setBackgroundColor(Color.parseColor("#FFF0F6"));
+                  webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+                  webView.setFitsSystemWindows(true);
                   setContentView(webView);
 
                   WebSettings settings = webView.getSettings();
                   settings.setJavaScriptEnabled(true);
                   settings.setDomStorageEnabled(true);
+                  settings.setDatabaseEnabled(true);
+                  settings.setUseWideViewPort(true);
+                  settings.setLoadWithOverviewMode(true);
+                  settings.setSupportZoom(false);
+                  settings.setBuiltInZoomControls(false);
+                  settings.setDisplayZoomControls(false);
                   settings.setMediaPlaybackRequiresUserGesture(false);
                   settings.setAllowFileAccess(true);
                   settings.setAllowContentAccess(true);
+                  settings.setCacheMode(WebSettings.LOAD_DEFAULT);
                   settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
 
                   webView.setWebViewClient(new WebViewClient());

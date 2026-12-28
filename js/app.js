@@ -6,6 +6,7 @@
   const {
     audio,
     prewarm,
+    clearPrewarmExcept,
     preloadNextSong,
     ensureAudioContext,
     setEqGain,
@@ -70,6 +71,7 @@
   let abPointB = null;
   let activeLyrics = []; // [{ time, text }]
   let retriedTrackId = null;
+  let stallTimer = null;
 
   // Timers
   let sleepInterval = null;
@@ -139,6 +141,7 @@
   // ---------- Birthday Confetti Burst ----------
   function launchBirthdayConfetti() {
     const canvas = $('confetti-canvas');
+    canvas.classList.add('active');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -176,7 +179,10 @@
         ctx.restore();
       }
       if (alive) requestAnimationFrame(step);
-      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.classList.remove('active');
+      }
     }
     requestAnimationFrame(step);
   }
@@ -388,6 +394,13 @@
   }
 
   // ---------- Audio Playback Engine ----------
+  function clearStallWatchdog() {
+    if (stallTimer) {
+      clearTimeout(stallTimer);
+      stallTimer = null;
+    }
+  }
+
   function playSong(song) {
     if (!song) return;
     currentSong = song;
@@ -396,14 +409,25 @@
     abPointB = null;
     $('ab-status').textContent = 'Off';
 
+    // Free all other network slots immediately & start playback first
+    clearPrewarmExcept(song.src);
+    clearStallWatchdog();
     ensureAudioContext();
     audio.volume = state.volume;
     audio.playbackRate = state.speed;
-    // Direct src assignment + play() without audio.load() for < 1s playback
     audio.src = song.src;
     audio.play().catch((err) => {
       if (err && err.name === 'AbortError') return;
     });
+
+    // 3.5s stall watchdog: recovers automatically from stale idle sockets
+    stallTimer = setTimeout(() => {
+      if (currentSong && currentSong.id === song.id && !audio.paused && audio.readyState < 2) {
+        const sep = song.src.includes('?') ? '&' : '?';
+        audio.src = `${song.src}${sep}_r=${Date.now()}`;
+        audio.play().catch(() => {});
+      }
+    }, 3500);
 
     // Update Recent & Stats
     state.recentIds = [song.id, ...state.recentIds.filter((id) => id !== song.id)].slice(0, 25);
@@ -418,7 +442,7 @@
     updateMediaSession(song);
     loadLyricsForSong(song);
 
-    // Prewarm the next song immediately
+    // Prewarm the next song metadata
     const next = getNextSong(1);
     if (next) preloadNextSong(next);
   }
@@ -708,7 +732,20 @@
 
   // ---------- Audio Element Events ----------
   audio.addEventListener('play', updatePlayerUI);
-  audio.addEventListener('pause', updatePlayerUI);
+  audio.addEventListener('playing', clearStallWatchdog);
+  audio.addEventListener('canplay', clearStallWatchdog);
+  audio.addEventListener('pause', () => {
+    clearStallWatchdog();
+    updatePlayerUI();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      ensureAudioContext();
+      const target = currentSong || SONGS[0];
+      if (target && audio.paused) prewarm(target.src);
+    }
+  });
 
   audio.addEventListener('timeupdate', () => {
     const cur = audio.currentTime || 0;

@@ -5,7 +5,7 @@
 (function () {
   const audio = document.getElementById('audio-engine');
 
-  // 5-slot prewarm cache for < 1s playback
+  // 5-slot lightweight prewarm cache (metadata only so bandwidth stays free)
   const prewarmCache = new Map();
   const MAX_PREWARM = 5;
 
@@ -20,9 +20,18 @@
       prewarmCache.delete(oldestKey);
     }
     const el = document.createElement('audio');
-    el.preload = 'auto';
+    el.preload = 'metadata';
     el.src = src;
     prewarmCache.set(src, el);
+  }
+
+  function clearPrewarmExcept(activeSrc) {
+    for (const [key, el] of prewarmCache.entries()) {
+      if (key !== activeSrc) {
+        el.src = '';
+        prewarmCache.delete(key);
+      }
+    }
   }
 
   function preloadNextSong(song) {
@@ -241,6 +250,7 @@
   window.StudioAudio = {
     audio,
     prewarm,
+    clearPrewarmExcept,
     preloadNextSong,
     ensureAudioContext,
     setEqGain,
