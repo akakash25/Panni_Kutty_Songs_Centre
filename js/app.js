@@ -1459,17 +1459,83 @@
     $('tanglish-toggle-btn').textContent = `Tanglish: ${state.tanglish ? 'ON' : 'OFF'}`;
     $('tanglish-toggle-btn').classList.toggle('active', state.tanglish);
 
-    ['featured-dialog', 'zen-dialog', 'shortcuts-dialog'].forEach((id) => {
+    ['featured-dialog', 'zen-dialog', 'shortcuts-dialog', 'ios-install-dialog'].forEach((id) => {
       enableLightDismissFallback($(id));
     });
 
     enableTapRipples();
+    initPWAInstall();
     bindEvents();
     evaluateNetworkState();
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
+  }
+
+  // ---------- PWA Direct Install ----------
+  let deferredInstallPrompt = null;
+
+  function isStandaloneMode() {
+    return (
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true ||
+      location.protocol === 'file:'
+    );
+  }
+
+  function isIosSafari() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  }
+
+  function setInstallButtonsVisible(show) {
+    $('install-app-btn').classList.toggle('hidden', !show);
+    $('mobile-install-btn').classList.toggle('hidden', !show);
+  }
+
+  async function triggerInstall() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (outcome === 'accepted') {
+        setInstallButtonsVisible(false);
+        showToast("📲 Installing Panni Kutty's Song Centre...");
+      }
+      return;
+    }
+    if (isIosSafari()) {
+      $('ios-install-dialog').showModal();
+    } else {
+      showToast('Use your browser menu → "Install app" or "Add to Home Screen".');
+    }
+  }
+
+  function initPWAInstall() {
+    if (isStandaloneMode()) {
+      setInstallButtonsVisible(false);
+      return;
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      setInstallButtonsVisible(true);
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      setInstallButtonsVisible(false);
+      showToast('🎉 App installed! Open it from your Home Screen.');
+    });
+
+    if (isIosSafari()) {
+      setInstallButtonsVisible(true);
+    }
+
+    $('install-app-btn').addEventListener('click', triggerInstall);
+    $('mobile-install-btn').addEventListener('click', triggerInstall);
+    $('close-ios-install-btn').addEventListener('click', () => $('ios-install-dialog').close());
   }
 
   init();

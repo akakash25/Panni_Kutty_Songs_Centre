@@ -8,7 +8,11 @@
   <link rel="dns-prefetch" href="https://akakash25.github.io" />
   <link rel="preconnect" href="https://akakash25.github.io" crossorigin />
   <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Panni Kutty" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -119,6 +123,9 @@
           <button type="button" id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear search">×</button>
         </div>
         <div class="top-bar-actions">
+          <button type="button" id="install-app-btn" class="install-app-btn hidden" aria-label="Install App">
+            📲 Install App
+          </button>
           <button type="button" id="toggle-studio-btn" class="studio-toggle-btn" aria-label="Toggle Studio Panel">
             🎛️ Studio
           </button>
@@ -157,6 +164,7 @@
         </div>
 
         <div id="mobile-quick-actions" class="mobile-quick-actions">
+          <button type="button" id="mobile-install-btn" class="chip-btn install-chip hidden">📲 Install App</button>
           <button type="button" id="mobile-offline-btn" class="chip-btn">📵 Offline Mode</button>
           <button type="button" id="mobile-special-btn" class="chip-btn">✨ AK AKASH Special</button>
           <button type="button" id="mobile-recent-btn" class="chip-btn">🕒 Recent</button>
@@ -500,6 +508,17 @@
       <li><kbd>Z</kbd> Open Zen Mode</li>
       <li><kbd>?</kbd> Show Shortcuts</li>
     </ul>
+  </dialog>
+
+  <!-- Native Dialog: iOS Install Instructions -->
+  <dialog id="ios-install-dialog" class="studio-dialog" closedby="any" aria-labelledby="ios-install-title">
+    <div class="dialog-header">
+      <h2 id="ios-install-title">Install on iPhone / iPad</h2>
+      <button type="button" id="close-ios-install-btn" class="dialog-close-btn" aria-label="Close">×</button>
+    </div>
+    <p class="dialog-sub">
+      Tap the <strong>Share</strong> button in Safari, then choose <strong>Add to Home Screen</strong> to install Panni Kutty's Song Centre.
+    </p>
   </dialog>
 
   <!-- Toast Notification -->

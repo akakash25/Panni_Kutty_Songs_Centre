@@ -559,6 +559,30 @@ button:active,
   color: var(--text-muted);
 }
 
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.install-app-btn {
+  min-height: 42px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(255, 46, 126, 0.28);
+}
+
+.install-chip {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-text);
+  border-color: transparent;
+}
+
 .studio-toggle-btn {
   min-height: 42px;
   padding: 0 0.9rem;
