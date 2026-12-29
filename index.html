@@ -88,6 +88,9 @@
       </div>
 
       <div class="side-footer">
+        <button type="button" id="enter-offline-btn" class="side-action-btn">
+          <span>📵 Offline Mode</span>
+        </button>
         <button type="button" id="open-featured-popup-btn" class="side-action-btn">
           <span>✨ AK AKASH Special</span>
         </button>
@@ -122,53 +125,104 @@
         </div>
       </header>
 
-      <!-- Hero Banner -->
-      <section class="hero-banner" aria-label="Welcome Banner">
-        <div class="hero-content">
-          <div class="hero-badge">🎂 Happy Birthday, Panni Kutty 💙</div>
-          <h2 id="hero-greeting" class="hero-greeting">Good Evening, Panni Kutty</h2>
-          <p class="hero-tagline">Welcome. This is Panni Kutty's favorite song center.</p>
-          <div class="hero-actions">
-            <button type="button" id="hero-play-all-btn" class="btn-primary">▶ Play All</button>
-            <button type="button" id="hero-surprise-btn" class="btn-special" title="Plays only AK AKASH Special Songs">
-              ✨ Surprise Me
-            </button>
+      <!-- Online Library Section -->
+      <div id="online-library-section" class="online-library-section">
+        <!-- Hero Banner -->
+        <section class="hero-banner" aria-label="Welcome Banner">
+          <div class="hero-content">
+            <div class="hero-badge">🎂 Happy Birthday, Panni Kutty 💙</div>
+            <h2 id="hero-greeting" class="hero-greeting">Good Evening, Panni Kutty</h2>
+            <p class="hero-tagline">Welcome. This is Panni Kutty's favorite song center.</p>
+            <div class="hero-actions">
+              <button type="button" id="hero-play-all-btn" class="btn-primary">▶ Play All</button>
+              <button type="button" id="hero-surprise-btn" class="btn-special" title="Plays only AK AKASH Special Songs">
+                ✨ Surprise Me
+              </button>
+            </div>
+          </div>
+          <div class="hero-art-card">
+            <img src="assets/logo.png" alt="Studio Emblem" class="hero-logo" />
+          </div>
+        </section>
+
+        <!-- Mobile Theme & Quick Actions (visible on mobile main page) -->
+        <div id="mobile-theme-bar" class="mobile-theme-bar" role="group" aria-label="Mobile Color Themes">
+          <span class="mobile-bar-label">Theme:</span>
+          <button type="button" class="theme-pill active" data-theme-choice="blossom">🌸 Blossom</button>
+          <button type="button" class="theme-pill" data-theme-choice="azure">💎 Azure</button>
+          <button type="button" class="theme-pill" data-theme-choice="lavender">💜 Lavender</button>
+          <button type="button" class="theme-pill" data-theme-choice="sunset">🌅 Sunset</button>
+          <button type="button" class="theme-pill" data-theme-choice="mint">🌿 Mint</button>
+          <button type="button" class="theme-pill" data-theme-choice="velvet">🌙 Velvet</button>
+        </div>
+
+        <div id="mobile-quick-actions" class="mobile-quick-actions">
+          <button type="button" id="mobile-offline-btn" class="chip-btn">📵 Offline Mode</button>
+          <button type="button" id="mobile-special-btn" class="chip-btn">✨ AK AKASH Special</button>
+          <button type="button" id="mobile-recent-btn" class="chip-btn">🕒 Recent</button>
+          <button type="button" id="mobile-playlist-btn" class="chip-btn">📁 + Playlist</button>
+          <button type="button" id="mobile-intro-btn" class="chip-btn">🎁 Intro</button>
+        </div>
+
+        <!-- Category / Singer Filter Chips -->
+        <div id="filter-chips" class="filter-chips" role="tablist" aria-label="Filter songs"></div>
+
+        <!-- View Heading -->
+        <div class="library-header">
+          <h3 id="library-view-title" class="library-title">All Songs</h3>
+          <span id="library-count-label" class="library-count">0 tracks</span>
+        </div>
+
+        <!-- Track Grid -->
+        <section id="track-grid" class="track-grid" aria-label="Songs List"></section>
+      </div>
+
+      <!-- Clean Dedicated Offline Mode View -->
+      <section id="offline-view" class="offline-view hidden" aria-label="Offline Mode">
+        <div class="offline-hero-card">
+          <div class="offline-hero-top">
+            <span id="offline-reason-badge" class="hero-badge">📵 Offline Mode</span>
+            <button type="button" id="exit-offline-btn" class="btn-primary btn-sm">🌐 Exit Offline Mode</button>
+          </div>
+          <h2 class="offline-title">Offline Music Vault</h2>
+          <p id="offline-storage-info" class="offline-sub">0 songs saved on this device • 0 MB used</p>
+
+          <div class="offline-theme-bar" role="group" aria-label="Offline Mode Themes">
+            <span class="mobile-bar-label">Theme:</span>
+            <button type="button" class="theme-pill active" data-theme-choice="blossom">🌸 Blossom</button>
+            <button type="button" class="theme-pill" data-theme-choice="azure">💎 Azure</button>
+            <button type="button" class="theme-pill" data-theme-choice="lavender">💜 Lavender</button>
+            <button type="button" class="theme-pill" data-theme-choice="sunset">🌅 Sunset</button>
+            <button type="button" class="theme-pill" data-theme-choice="mint">🌿 Mint</button>
+            <button type="button" class="theme-pill" data-theme-choice="velvet">🌙 Velvet</button>
           </div>
         </div>
-        <div class="hero-art-card">
-          <img src="assets/logo.png" alt="Studio Emblem" class="hero-logo" />
+
+        <div class="offline-tabs" role="tablist" aria-label="Offline Sections">
+          <button type="button" id="offline-tab-saved" class="offline-tab active" data-offline-tab="saved">
+            🎧 Saved Songs (<span id="offline-saved-count">0</span>)
+          </button>
+          <button type="button" id="offline-tab-download" class="offline-tab" data-offline-tab="download">
+            ⬇️ Download Songs
+          </button>
+        </div>
+
+        <div id="offline-pane-saved" class="offline-pane active">
+          <div class="offline-pane-bar">
+            <span class="muted-note">Plays instantly with zero internet.</span>
+            <button type="button" id="offline-clear-all-btn" class="chip-btn">🗑️ Clear All</button>
+          </div>
+          <div id="offline-saved-grid" class="track-grid"></div>
+        </div>
+
+        <div id="offline-pane-download" class="offline-pane">
+          <div class="offline-pane-bar">
+            <span id="offline-net-note" class="muted-note">Download songs while online to play offline anytime.</span>
+            <button type="button" id="offline-download-special-btn" class="btn-special btn-sm">💖 Save AK AKASH Special</button>
+          </div>
+          <div id="offline-download-grid" class="track-grid"></div>
         </div>
       </section>
-
-      <!-- Mobile Theme & Quick Actions (visible on mobile main page) -->
-      <div id="mobile-theme-bar" class="mobile-theme-bar" role="group" aria-label="Mobile Color Themes">
-        <span class="mobile-bar-label">Theme:</span>
-        <button type="button" class="theme-pill active" data-theme-choice="blossom">🌸 Blossom</button>
-        <button type="button" class="theme-pill" data-theme-choice="azure">💎 Azure</button>
-        <button type="button" class="theme-pill" data-theme-choice="lavender">💜 Lavender</button>
-        <button type="button" class="theme-pill" data-theme-choice="sunset">🌅 Sunset</button>
-        <button type="button" class="theme-pill" data-theme-choice="mint">🌿 Mint</button>
-        <button type="button" class="theme-pill" data-theme-choice="velvet">🌙 Velvet</button>
-      </div>
-
-      <div id="mobile-quick-actions" class="mobile-quick-actions">
-        <button type="button" id="mobile-special-btn" class="chip-btn">✨ AK AKASH Special</button>
-        <button type="button" id="mobile-recent-btn" class="chip-btn">🕒 Recent</button>
-        <button type="button" id="mobile-playlist-btn" class="chip-btn">📁 + Playlist</button>
-        <button type="button" id="mobile-intro-btn" class="chip-btn">🎁 Intro</button>
-      </div>
-
-      <!-- Category / Singer Filter Chips -->
-      <div id="filter-chips" class="filter-chips" role="tablist" aria-label="Filter songs"></div>
-
-      <!-- View Heading -->
-      <div class="library-header">
-        <h3 id="library-view-title" class="library-title">All Songs</h3>
-        <span id="library-count-label" class="library-count">0 tracks</span>
-      </div>
-
-      <!-- Track Grid -->
-      <section id="track-grid" class="track-grid" aria-label="Songs List"></section>
     </main>
 
     <!-- Right Studio Panel -->
@@ -456,6 +510,7 @@
 
   <script src="js/songs.js"></script>
   <script src="js/tanglish.js"></script>
+  <script src="js/offline.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/app.js"></script>
 </body>
